@@ -1,0 +1,122 @@
+@import url('./about.css');
+/* About Page */
+
+.about-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 16px;
+}
+
+.about-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.about-section + .about-section {
+  border-top: 1px dashed currentColor;
+  padding-top: 24px;
+}
+
+.about-section h2,
+.about-section h3 {
+  margin: 0;
+}
+
+.about-section p {
+  margin: 0;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+
+/* Lists */
+
+.about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-list li {
+  position: relative;
+  padding-left: 20px;
+  line-height: 1.6;
+}
+
+.about-list li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: bold;
+}
+
+
+/* Interest Tags */
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-tag {
+  display: inline-block;
+  padding: 6px 10px;
+  border: 1px solid currentColor;
+  font-family: inherit;
+  font-size: 0.85em;
+  line-height: 1.4;
+  cursor: default;
+
+  transition:
+    transform 150ms steps(3),
+    box-shadow 150ms steps(3);
+}
+
+.about-tag:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 currentColor;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .about-page {
+    gap: 20px;
+  }
+
+  .about-section + .about-section {
+    padding-top: 18px;
+  }
+
+  .about-tags {
+    gap: 6px;
+  }
+
+  .about-tag {
+    padding: 5px 8px;
+    font-size: 0.8em;
+  }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-tag {
+    transition: none;
+  }
+
+  .about-tag:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

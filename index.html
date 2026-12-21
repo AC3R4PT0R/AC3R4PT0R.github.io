@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nico Deng — software developer portfolio, presented as an interactive pixel workstation.">
+  <meta name="theme-color" content="#101411">
+  <title>ND.OS | Nico Deng — Software Developer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/main.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <main id="desktop" aria-label="ND.OS portfolio workstation">
+    <div class="dots" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="top-left"><button class="brand" data-open="home" aria-label="Open welcome">ND.OS</button><span class="wide">/ PERSONAL WORKSTATION</span></div>
+      <div class="top-right"><span class="online"><i class="status-dot"></i> SYSTEM ONLINE</span><time id="clock"></time></div>
+    </header>
+    <div class="wall-logo" aria-hidden="true">
+      <div class="tiny">WORKSTATION / 001</div><div id="wall-logo"></div><div class="tiny">PORTFOLIO SYSTEM</div>
+    </div>
+    <div id="windows" aria-label="Application windows"></div>
+    <div class="hint" aria-hidden="true">SELECT AN APPLICATION TO BEGIN_</div>
+    <nav class="launcher" aria-label="Application directory">
+      <div class="launch-header"><span>▦ APPLICATION DIRECTORY</span><span id="active-count" aria-live="polite">00 ACTIVE</span></div>
+      <div id="icons" class="icons"></div>
+    </nav>
+    <div id="boot" class="boot" aria-hidden="true">
+      <div id="boot-logo"></div><div class="boot-label">INITIALISING WORKSTATION</div>
+      <div class="boot-progress"><i></i></div><div class="tiny">SYSTEM BUILD 001 / GUEST SESSION</div>
+    </div>
+    <noscript><div class="noscript">Nico Deng · Software Developer. Please enable JavaScript to use the interactive portfolio.</div></noscript>
+  </main>
+</body>
+</html>
+

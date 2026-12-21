@@ -1,0 +1,24 @@
+.app:is(:hover,:focus-visible) .house{animation:nd-hop .8s steps(4,end) infinite}
+.app:is(:hover,:focus-visible) .person{animation:nd-greet .85s steps(2,end) infinite;transform-origin:center;transform-box:fill-box}
+.app:is(:hover,:focus-visible) .folder-front{animation:nd-folder .9s steps(4,end) infinite;transform-origin:8px 15px}
+.app:is(:hover,:focus-visible) .folder-file{animation:nd-file .9s steps(5,end) infinite}
+.app:is(:hover,:focus-visible) .bracket-left{animation:nd-left .7s steps(3,end) infinite}
+.app:is(:hover,:focus-visible) .bracket-right{animation:nd-right .7s steps(3,end) infinite}
+.app:is(:hover,:focus-visible) .doc-line{animation:nd-type 1s steps(5,end) infinite;transform-origin:left;transform-box:fill-box}
+.app:is(:hover,:focus-visible) .envelope-flap{animation:nd-mail .9s steps(4,end) infinite;transform-origin:8.5px 5px}
+.app:is(:hover,:focus-visible) .envelope-letter{animation:nd-letter .9s steps(4,end) infinite}
+.app:is(:hover,:focus-visible) .cursor{animation:nd-blink .65s step-end infinite}
+.app:is(:hover,:focus-visible) .prompt{animation:nd-prompt .65s steps(2,end) infinite}
+.app:is(:hover,:focus-visible) .gear{animation:nd-spin 1.6s steps(8,end) infinite;transform-origin:8.5px 8.5px}
+@keyframes nd-hop{0%,100%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+@keyframes nd-greet{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.08)}}
+@keyframes nd-folder{0%,100%{transform:skewX(0)}45%,65%{transform:skewX(-15deg) scaleY(.72)}}
+@keyframes nd-file{0%,100%{transform:translateY(2px)}45%,65%{transform:translateY(-5px)}}
+@keyframes nd-left{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+@keyframes nd-right{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes nd-type{0%{transform:scaleX(0)}65%,100%{transform:scaleX(1)}}
+@keyframes nd-mail{0%,100%{transform:scaleY(1)}45%,65%{transform:scaleY(-1)}}
+@keyframes nd-letter{0%,100%{transform:translateY(2px)}45%,65%{transform:translateY(-5px)}}
+@keyframes nd-blink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes nd-prompt{0%,100%{transform:translateX(0)}50%{transform:translateX(1px)}}
+@keyframes nd-spin{to{transform:rotate(360deg)}}

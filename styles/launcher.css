@@ -1,0 +1,17 @@
+.launcher{position:absolute;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);padding:10px 12px max(13px,env(safe-area-inset-bottom));z-index:1001}
+.launch-header{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.7px;color:var(--muted);margin-bottom:10px}
+.icons{display:flex;justify-content:center;gap:7px}
+.app{flex:1;max-width:105px;min-width:0;height:74px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:var(--bg);border:1px solid var(--line);padding:5px 1px;transition:background .12s,border-color .12s}
+.app svg{width:32px;height:32px;fill:currentColor;color:var(--accent);overflow:visible;shape-rendering:crispEdges;pointer-events:none}
+.app .app-label{font-size:10px;letter-spacing:.2px;pointer-events:none}
+.app .tip{position:absolute;bottom:calc(100% + 13px);padding:7px 9px;background:var(--accent);color:var(--bg);font-size:10px;font-weight:bold;white-space:nowrap;opacity:0;pointer-events:none;z-index:2}
+.app .tip:after{content:"";position:absolute;left:calc(50% - 4px);bottom:-4px;width:8px;height:4px;background:var(--accent)}
+.app:first-child .tip{left:0}.app:last-child .tip{right:0}
+.app:is(:hover,:focus-visible){border-color:var(--accent);background:var(--hover);transform:translateY(-4px);box-shadow:0 4px 0 #0005}
+.app:is(:hover,:focus-visible) .tip{opacity:1}
+.app:active{transform:translateY(1px) scale(.96)}
+.app.running:after{content:"";position:absolute;bottom:-7px;background:var(--accent);width:13px;height:2px}
+.app.selected{border-color:var(--accent)}
+.app:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 5px #b9e49844)}
+.app:is(:hover,:focus-visible) .doc-line:nth-of-type(2){animation-delay:.12s}
+.app:is(:hover,:focus-visible) .doc-line:nth-of-type(3){animation-delay:.24s}
