@@ -819,7 +819,7 @@ function render() {
 }
 
 
-function mount(w) {
+function mount(w, { open }) {
   const root = w.querySelector('.projects-root');
 
   const directory = root.querySelector('[data-directory]');
@@ -908,26 +908,28 @@ function mount(w) {
 
   function openProject(card) {
     const index = Number(card.dataset.project);
-
     const project = projects[index];
 
     if (!project) return;
+
+    if (project.appId) {
+        open(project.appId);
+        return;
+    }
 
     previousScroll = windowBody.scrollTop;
     previousCard = card;
 
     directory.hidden = true;
-
     details.innerHTML = renderProjectDetails(project);
-
     details.hidden = false;
 
     windowBody.scrollTop = 0;
 
     details.querySelector('[data-back]')?.focus({
-      preventScroll: true
+        preventScroll: true
     });
-  }
+}
 
 
   function closeProject() {
