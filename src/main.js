@@ -10,7 +10,7 @@ const desktop = document.querySelector('#desktop');
 const registry = new AppRegistry(applications);
 const preferences = createPreferences(desktop);
 const launcher = createLauncher(document.querySelector('#icons'), document.querySelector('#active-count'), registry, (...args) => manager.open(...args));
-const manager = createWindowManager({ desktop, layer: document.querySelector('#windows'), launcher: document.querySelector('.launcher'), registry, preferences, onChange: state => launcher.update(state), onClose: id => launcher.focus(id) });
+const manager = createWindowManager({ desktop, layer: document.querySelector('#windows'), launcher: document.querySelector('.launcher'), registry, preferences, onOpen: launcher.onOpen, onChange: state => launcher.update(state), onClose: id => launcher.focus(id) });
 desktop.addEventListener('click', e => {
   const button = e.target.closest('[data-open]');
   if (button) manager.open(button.dataset.open, e.detail === 0);

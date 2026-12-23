@@ -1,12 +1,6 @@
 import { portfolio } from '../data/profile.js';
 import { esc, record, label } from '../ui/components.js';
 
-const stylesheet = document.createElement('link');
-
-stylesheet.rel = 'stylesheet';
-stylesheet.href = new URL('../../css/about.css', import.meta.url).href;
-
-document.head.appendChild(stylesheet);
 
 const icon = `
   <g class="person">

@@ -26,6 +26,7 @@ export function createWindowManager({
   registry,
   preferences,
   onChange,
+  onOpen,
   onClose
 }) {
 
@@ -405,6 +406,8 @@ export function createWindowManager({
 
   function open(id, keyboardFocus = false) {
     if (!registry.has(id)) return;
+    onOpen?.(id, keyboardFocus);
+    if (registry.get(id).folder) return;
 
 
     // Hide other windows on mobile

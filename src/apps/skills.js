@@ -1,16 +1,6 @@
 import { esc, label } from '../ui/components.js';
 
 
-const stylesheet = document.createElement('link');
-
-stylesheet.rel = 'stylesheet';
-
-stylesheet.href = new URL(
-  '../../styles/skills.css',
-  import.meta.url
-).href;
-
-document.head.appendChild(stylesheet);
 
 const icon = `
   <path

@@ -15,3 +15,37 @@
 .app:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 5px #b9e49844)}
 .app:is(:hover,:focus-visible) .doc-line:nth-of-type(2){animation-delay:.12s}
 .app:is(:hover,:focus-visible) .doc-line:nth-of-type(3){animation-delay:.24s}
+
+#project-launcher {
+  position:absolute;
+  bottom:calc(100% + 12px);
+  width:351px;
+  max-width:calc(100% - 12px);
+  padding:10px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  box-shadow:5px 5px 0 #0006;
+  animation:projects-in .16s steps(5);
+}
+#project-launcher::after {
+  content:"";
+  position:absolute;
+  left:var(--anchor);
+  top:100%;
+  transform:translateX(-50%);
+  border:8px solid transparent;
+  border-top-color:var(--line);
+}
+.project-icons {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:5px 5px 9px;
+  margin:-5px -5px -9px;
+  scrollbar-width:thin;
+}
+.project-icons .app { flex:1 0 78px }
+.project-icons .tip, [data-app="projects"][aria-expanded="true"] .tip {display:none}
+[data-app="projects"][aria-expanded="true"] {border-color:var(--accent);background:var(--hover)}
+.motion-off #project-launcher {animation:none}
+@keyframes projects-in {from {opacity:0;transform:translateY(10px)}}

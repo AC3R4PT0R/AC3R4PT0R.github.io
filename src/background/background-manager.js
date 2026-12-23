@@ -1,3 +1,4 @@
+import { createSupplyDrop } from './supply-drop.js';
 import { createInteractions } from './outpost-interactions.js';
 import { createStreaks } from './pixel-tracers.js';
 import { createOutpost } from './outpost.js';
@@ -30,7 +31,7 @@ export function startBackground(desktop, preferences) {
 
   const controls=createInteractions(desktop,canvas,{
     sky:['Switch day/night or restore original sky',()=>scene.sky()],
-    tower:['Send a signal pulse',()=>scene.pulse()],
+    tower:['Radio for supplies', () => { scene.pulse(); supply.call(); }],
     base:['Toggle hangar lights',()=>scene.lights()],
     dish:['Call a new flyby',()=>play(chooseFlight(),true)],
     jet:['Roll and release extra flares',()=>{
@@ -38,6 +39,7 @@ export function startBackground(desktop, preferences) {
     }]
   });
   const scene = createOutpost(canvas, blocked, controls);
+  const supply = createSupplyDrop(canvas, blocked, config.fps);
   
   const clear = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
   const airHeight = () => Math.max(1,canvas.height - Math.min(70,canvas.height * 0.30));
@@ -58,6 +60,7 @@ export function startBackground(desktop, preferences) {
     canvas.height = Math.ceil(height / scale);
     ctx.imageSmoothingEnabled = false;
     scene.resize();
+    supply.resize();
     if (!flight) park();
   }
 
@@ -115,6 +118,7 @@ export function startBackground(desktop, preferences) {
   }
 
   function restart() {
+    supply.stop();
     scene.refresh();
     stop();
     if (blocked()) return;
@@ -137,6 +141,7 @@ export function startBackground(desktop, preferences) {
     document.removeEventListener('visibilitychange', restart);
     controls.dispose();
     scene.dispose();
+    supply.dispose();
     canvas.remove();
   };
 }

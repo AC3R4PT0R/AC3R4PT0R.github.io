@@ -1,12 +1,12 @@
 import home from './home.js';
 import about from './about.js';
-import projects from './projects.js';
+import projects, { projectApps } from './projects.js';
 import skills from './skills.js';
 import resume from './resume.js';
 import contact from './contact.js';
 import terminal from './terminal.js';
 import settings from './settings.js';
-import annealing from './annealing.js';
+
 
 export const applications = [
     home,
@@ -17,5 +17,5 @@ export const applications = [
     contact,
     terminal,
     settings,
-    annealing
+    ...projectApps
 ];
